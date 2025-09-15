@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fórmulas Financieras - Interés Simple y Compuesto</title>
+    <!-- MathJax para renderizar fórmulas matemáticas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Bootstrap para estilos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            padding-top: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        .formula-card {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+            background-color: white;
+        }
+        .formula-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .formula-content {
+            padding: 20px;
+        }
+        .formula {
+            font-size: 1.2rem;
+            padding: 15px;
+            background-color: #f7f7f7;
+            border-radius: 5px;
+            margin: 15px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        .section-title {
+            border-left: 5px solid #4ca1af;
+            padding-left: 15px;
+            margin: 30px 0 20px 0;
+            color: #2c3e50;
+        }
+        .example {
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        .nav-link {
+            color: #2c3e50;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #4ca1af;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header text-center">
+            <h1>Fórmulas Financieras</h1>
+            <p class="lead">Interés Simple, Interés Compuesto y Capitalización</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="sticky-top" style="top: 20px;">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Navegación</h5>
+                        </div>
+                        <div class="card-body p-2">
+                            <ul class="nav nav-pills flex-column">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#interes-simple">Interés Simple</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#interes-compuesto">Interés Compuesto</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#valor-actual">Valor Actual</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#van">Valor Actual Neto (VAN)</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#tasas">Conversión de Tasas</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#capitalizacion-continua">Capitalización Continua</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <!-- Interés Simple -->
+                <section id="interes-simple">
+                    <h2 class="section-title">Interés Simple</h2>
+                    
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula 01: Monto Final</h4>
+                            <div class="formula">
+                                \( M_n = C_0 + n \cdot d \)
+                            </div>
+                            <p>Donde:</p>
+                            <ul>
+                                <li>\( M_n \): Monto al final del tiempo n</li>
+                                <li>\( C_0 \): Capital inicial</li>
+                                <li>\( d \): Interés ganado en cada periodo</li>
+                                <li>\( n \): Número de periodos</li>
+                            </ul>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Si \( C_0 = 1,000,000 \), \( n = 3 \), \( d = 50,000 \), entonces:
+                                \( M_3 = 1,000,000 + 3 \times 50,000 = 1,150,000 \)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula 02: Monto con Tasa de Interés</h4>
+                            <div class="formula">
+                                \( M_n = C_0 (1 + n \cdot i) \)
+                            </div>
+                            <p>Donde:</p>
+                            <ul>
+                                <li>\( i \): Tasa de interés por periodo</li>
+                                <li>\( d = C_0 \cdot i \): Interés absoluto por periodo</li>
+                            </ul>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Si \( C_0 = 1,000,000 \), \( n = 3 \), \( i = 0.05 \), entonces:
+                                \( M_3 = 1,000,000 \times (1 + 3 \times 0.05) = 1,000,000 \times 1.15 = 1,150,000 \)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula 03: Capital Inicial</h4>
+                            <div class="formula">
+                                \( C_0 = \frac{M_n}{1 + n \cdot i} \)
+                            </div>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Si \( M_4 = 1,200,000 \), \( n = 4 \), \( i = 0.05 \), entonces:
+                                \( C_0 = \frac{1,200,000}{1 + 4 \times 0.05} = \frac{1,200,000}{1.20} = 1,000,000 \)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula 04: Tiempo (n)</h4>
+                            <div class="formula">
+                                \( n = \frac{1}{i} \left( \frac{M_n}{C_0} - 1 \right) \)
+                            </div>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Para alcanzar \( M_n = 1,150,000 \) con \( C_0 = 1,000,000 \) y \( i = 0.05 \):
+                                \( n = \frac{1}{0.05} \left( \frac{1,150,000}{1,000,000} - 1 \right) = 20 \times 0.15 = 3 \)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula 05: Tasa de Interés (i)</h4>
+                            <div class="formula">
+                                \( i = \frac{1}{n} \left( \frac{M_n}{C_0} - 1 \right) \)
+                            </div>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Si en \( n = 3 \) periodos se obtiene \( M_n = 1,150,000 \) con \( C_0 = 1,000,000 \):
+                                \( i = \frac{1}{3} \left( \frac{1,150,000}{1,000,000} - 1 \right) = \frac{1}{3} \times 0.15 = 0.05 = 5\% \)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Diferencia entre d e i</h4>
+                            <p><strong>i (tasa de interés):</strong> Valor relativo (porcentaje) que representa la fracción del capital inicial ganada en cada periodo.</p>
+                            <div class="formula">
+                                \( i = \frac{d}{C_0} \)
+                            </div>
+                            <p><strong>d (interés absoluto):</strong> Valor absoluto (en moneda) que se gana en cada periodo.</p>
+                            <div class="formula">
+                                \( d = C_0 \cdot i \)
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Interés Compuesto -->
+                <section id="interes-compuesto">
+                    <h2 class="section-title">Interés Compuesto</h2>
+                    
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula: Monto o Valor Futuro</h4>
+                            <div class="formula">
+                                \( M = C (1 + i)^n \)
+                            </div>
+                            <p>Donde:</p>
+                            <ul>
+                                <li>\( M \): Monto o valor futuro</li>
+                                <li>\( C \): Capital o valor actual</li>
+                                <li>\( i \): Tasa de interés efectiva</li>
+                                <li>\( n \): Tiempo</li>
+                            </ul>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Valor futuro de $100 a una tasa del 5% en 6 años:
+                                \( M = 100 \times (1 + 0.05)^6 = 100 \times 1.3401 = 134.01 \)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula: Cálculo del Tiempo (n)</h4>
+                            <div class="formula">
+                                \( n = \frac{1}{\ln(1 + i)} \cdot \ln\left(\frac{M}{C}\right) \)
+                            </div>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Tiempo para que $100 crezcan a $134.01 al 5%:
+                                \( n = \frac{1}{\ln(1.05)} \cdot \ln\left(\frac{134.01}{100}\right) \approx 20.54 \times 0.2926 \approx 6 \)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula: Cálculo de la Tasa (i)</h4>
+                            <div class="formula">
+                                \( i = \left( \frac{M}{C} \right)^{1/n} - 1 \)
+                            </div>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Tasa para que $100 crezcan a $134.01 en 6 años:
+                                \( i = \left( \frac{134.01}{100} \right)^{1/6} - 1 = 1.05 - 1 = 0.05 = 5\% \)
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Valor Actual -->
+                <section id="valor-actual">
+                    <h2 class="section-title">Valor Actual</h2>
+                    
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula: Valor Actual de un Flujo de Caja</h4>
+                            <div class="formula">
+                                \( VA = \frac{FC}{(1 + i)^n} \)
+                            </div>
+                            <p>Donde:</p>
+                            <ul>
+                                <li>\( VA \): Valor actual</li>
+                                <li>\( FC \): Flujo de caja futuro</li>
+                                <li>\( i \): Tasa de interés efectiva o costo de capital</li>
+                                <li>\( n \): Tiempo hasta el flujo de caja</li>
+                            </ul>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Valor actual de $100 dentro de un año al 7%:
+                                \( VA = \frac{100}{(1 + 0.07)} = \frac{100}{1.07} \approx 93.46 \)
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Valor Actual Neto -->
+                <section id="van">
+                    <h2 class="section-title">Valor Actual Neto (VAN)</h2>
+                    
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula: Valor Actual Neto</h4>
+                            <div class="formula">
+                                \( VAN = -I_0 + \sum_{t=1}^{n} \frac{FC_t}{(1 + i_t)^t} \)
+                            </div>
+                            <p>Donde:</p>
+                            <ul>
+                                <li>\( I_0 \): Inversión inicial</li>
+                                <li>\( FC_t \): Flujo de caja en el periodo t</li>
+                                <li>\( i_t \): Tasa de interés en el periodo t</li>
+                                <li>\( n \): Número de periodos</li>
+                            </ul>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Con \( I_0 = 250 \), \( FC_1 = 100 \) (i=7%), \( FC_2 = 200 \) (i=7.7%):
+                                \( VAN = -250 + \frac{100}{1.07} + \frac{200}{(1.077)^2} \approx -250 + 93.46 + 172.41 = 15.87 \)
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Conversión de Tasas -->
+                <section id="tasas">
+                    <h2 class="section-title">Conversión de Tasas</h2>
+                    
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>De Tasa Nominal a Tasa Efectiva por Periodo</h4>
+                            <div class="formula">
+                                \( i = \frac{j}{m} \)
+                            </div>
+                            <p>Donde:</p>
+                            <ul>
+                                <li>\( j \): Tasa nominal anual</li>
+                                <li>\( m \): Número de capitalizaciones al año</li>
+                                <li>\( i \): Tasa efectiva por periodo</li>
+                            </ul>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> 12% anual capitalizable mensualmente:
+                                \( i = \frac{0.12}{12} = 0.01 = 1\% \) mensual
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>De Tasa Nominal a Tasa Efectiva Anual</h4>
+                            <div class="formula">
+                                \( i_{efectiva} = \left(1 + \frac{j}{m}\right)^m - 1 \)
+                            </div>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> 20% nominal capitalizable semestralmente:
+                                \( i_{efectiva} = \left(1 + \frac{0.20}{2}\right)^2 - 1 = (1.10)^2 - 1 = 1.21 - 1 = 0.21 = 21\% \)
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Capitalización Continua -->
+                <section id="capitalizacion-continua">
+                    <h2 class="section-title">Capitalización Continua</h2>
+                    
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula: Monto con Capitalización Continua</h4>
+                            <div class="formula">
+                                \( M = C \cdot e^{i \cdot t} \)
+                            </div>
+                            <p>Donde:</p>
+                            <ul>
+                                <li>\( e \): Base del logaritmo natural (≈ 2.71828)</li>
+                                <li>\( i \): Tasa de interés anual</li>
+                                <li>\( t \): Tiempo en años</li>
+                            </ul>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> $32,000 al 9% durante 2.5 años:
+                                \( M = 32,000 \cdot e^{0.09 \times 2.5} = 32,000 \cdot e^{0.225} \approx 32,000 \cdot 1.2523 \approx 40,073.60 \)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-card">
+                        <div class="formula-content">
+                            <h4>Fórmula: Valor Actual con Capitalización Continua</h4>
+                            <div class="formula">
+                                \( P = \frac{M}{e^{i \cdot t}} \)
+                            </div>
+                            <div class="example">
+                                <strong>Ejemplo:</strong> Valor actual para tener $65,000 en 6 meses al 26.5%:
+                                \( P = \frac{65,000}{e^{0.265 \times 0.5}} = \frac{65,000}{e^{0.1325}} \approx \frac{65,000}{1.1418} \approx 56,948.60 \)
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Fórmulas Financieras - Interés Simple y Compuesto</p>
+            <p>Documento analizado: Primera clase_Envio.pdf</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
